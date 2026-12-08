@@ -302,6 +302,8 @@ function mapTeam(docs: Doc[], fallback: TeamMember[]): TeamMember[] {
         role: text(doc.role, fallback[index]?.role || ""),
         photo: sanityImageUrl(doc.photo, text(doc.photoUrl, fallback[index]?.photo || ""), doc._updatedAt),
         linkedin: doc.linkedin ? String(doc.linkedin) : fallback[index]?.linkedin,
+        facebook: doc.facebook ? String(doc.facebook) : fallback[index]?.facebook,
+        twitter: doc.twitter ? String(doc.twitter) : fallback[index]?.twitter,
       }))
       .filter((member) => member.name),
   );

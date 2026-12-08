@@ -312,6 +312,8 @@ async function seed() {
       photo: imageRef(await uploadSrc(member.photo)),
       photoUrl: member.photo,
       linkedin: member.linkedin || undefined,
+      facebook: member.facebook || undefined,
+      twitter: member.twitter || undefined,
       order: index + 1,
     });
   }

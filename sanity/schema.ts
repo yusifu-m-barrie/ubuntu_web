@@ -386,6 +386,18 @@ export const teamMember = defineType({
       type: "url",
       description: "Full LinkedIn profile, e.g. https://www.linkedin.com/in/...",
     }),
+    defineField({
+      name: "facebook",
+      title: "Facebook profile URL",
+      type: "url",
+      description: "Full Facebook profile URL.",
+    }),
+    defineField({
+      name: "twitter",
+      title: "X (formerly Twitter) profile URL",
+      type: "url",
+      description: "Full X/Twitter profile URL, e.g. https://x.com/username",
+    }),
     defineField({ name: "order", type: "number" }),
   ],
   preview: { select: { title: "name", subtitle: "role", media: "photo" } },

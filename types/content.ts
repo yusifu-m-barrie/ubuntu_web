@@ -108,6 +108,8 @@ export type TeamMember = {
   role: string;
   photo: string;
   linkedin?: string;
+  facebook?: string;
+  twitter?: string;
   photoFit?: "cover" | "contain";
 };
 

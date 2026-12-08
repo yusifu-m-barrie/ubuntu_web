@@ -9,12 +9,12 @@ import { createPortal } from "react-dom";
 const FIELDS: { key: keyof AlumniRecord; label: string }[] = [
   { key: "residence", label: "Place of residence" },
   { key: "birthPlace", label: "Place of Birth" },
-  { key: "familyPlace", label: "Place of the most of the family" },
-  { key: "job", label: "Current job (principal) and position" },
-  { key: "organization", label: "Organization" },
-  { key: "socialHelp", label: "Another Job or social help" },
-  { key: "contact", label: "Contact" },
-  { key: "family", label: "Family" },
+  { key: "familyPlace", label: "Family Roots / Ancestral Home" },
+  { key: "job", label: "Primary Occupation" },
+  { key: "organization", label: "Organization / Institution" },
+  { key: "socialHelp", label: "Other Professional & Community Engagements" },
+  { key: "contact", label: "Contact Information" },
+  { key: "family", label: "Family Background" },
   { key: "age", label: "Age" },
   { key: "grade", label: "Calificación Postgrado" },
 ];

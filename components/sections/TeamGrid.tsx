@@ -9,36 +9,46 @@ type TeamSocialLink = {
   href: string;
 };
 
-function SocialIcon({ platform }: { platform: SocialPlatform }) {
+function SocialIcon({ platform, iconOnly }: { platform: SocialPlatform; iconOnly: boolean }) {
   if (platform === "LinkedIn") {
-    return <Linkedin className="h-3.5 w-3.5" aria-hidden />;
+    return (
+      <Linkedin
+        className={iconOnly ? "h-5 w-5 text-[#0A66C2]" : "h-3.5 w-3.5 text-white"}
+        aria-hidden
+      />
+    );
   }
 
   if (platform === "Facebook") {
     return (
-      <span className="text-sm font-bold leading-none" aria-hidden>
+      <span className={`text-xl font-bold leading-none ${iconOnly ? "text-[#1877F2]" : "text-white"}`} aria-hidden>
         f
       </span>
     );
   }
 
   return (
-    <svg className="h-3.5 w-3.5" viewBox="0 0 24 24" fill="none" aria-hidden>
+    <svg className={`h-4 w-4 ${iconOnly ? "text-black" : "text-white"}`} viewBox="0 0 24 24" fill="none" aria-hidden>
       <path d="M5 4l14 16M19 4L5 20" stroke="currentColor" strokeWidth="2.5" />
     </svg>
   );
 }
 
-function SocialButtons({ links, name }: { links: TeamSocialLink[]; name: string }) {
+function SocialButtons({
+  links,
+  name,
+  iconOnly = false,
+}: {
+  links: TeamSocialLink[];
+  name: string;
+  iconOnly?: boolean;
+}) {
   return (
     <div className="flex flex-wrap justify-center gap-2">
       {links.map(({ platform, href }) => {
-        const color =
-          platform === "LinkedIn"
-            ? "bg-[#0A66C2] hover:bg-[#004182] focus-visible:outline-[#0A66C2]"
-            : platform === "Facebook"
-              ? "bg-[#1877F2] hover:bg-[#0866D5] focus-visible:outline-[#1877F2]"
-              : "bg-black hover:bg-neutral-800 focus-visible:outline-black";
+        const buttonStyle = iconOnly
+          ? "inline-flex h-10 w-10 items-center justify-center rounded-full bg-white shadow-sm ring-1 ring-navy/10 transition hover:scale-110 hover:shadow-md focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-orange"
+          : "inline-flex items-center gap-2 rounded-full bg-[#0A66C2] px-3.5 py-2 text-xs font-semibold text-white shadow-sm transition hover:bg-[#004182] hover:shadow-md focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#0A66C2]";
 
         return (
           <a
@@ -47,10 +57,11 @@ function SocialButtons({ links, name }: { links: TeamSocialLink[]; name: string 
             target="_blank"
             rel="noopener noreferrer"
             aria-label={`${name} on ${platform}`}
-            className={`inline-flex items-center gap-2 rounded-full px-3 py-2 text-xs font-semibold text-white shadow-sm transition hover:shadow-md focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 ${color}`}
+            title={iconOnly ? `${name} on ${platform}` : undefined}
+            className={buttonStyle}
           >
-            <SocialIcon platform={platform} />
-            {platform}
+            <SocialIcon platform={platform} iconOnly={iconOnly} />
+            {!iconOnly ? platform : null}
           </a>
         );
       })}
@@ -86,7 +97,7 @@ export function TeamGrid({ team }: { team: TeamMember[] }) {
                 <div className="pointer-events-none absolute inset-0 bg-gradient-to-t from-navy/70 via-navy/0 to-transparent opacity-0 transition duration-300 group-hover:opacity-100" />
                 {socialLinks.length > 0 ? (
                   <div className="absolute inset-x-0 bottom-3 translate-y-2 opacity-0 transition duration-300 group-hover:translate-y-0 group-hover:opacity-100 group-focus-within:translate-y-0 group-focus-within:opacity-100">
-                    <SocialButtons links={socialLinks} name={member.name} />
+                    <SocialButtons links={socialLinks} name={member.name} iconOnly />
                   </div>
                 ) : null}
               </div>

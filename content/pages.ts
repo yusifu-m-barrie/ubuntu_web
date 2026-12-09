@@ -35,8 +35,8 @@ export const siteSettings: SiteSettings = {
   addressFull:
     "4 Azzolini Highway NP Area, Makeni City Bombali District Northern Province Sierra Leone West Africa.",
   socials: [
-    { label: "Facebook", href: "#0" },
-    { label: "Twitter", href: "#" },
+    { label: "Facebook", href: "https://www.facebook.com/profile.php?id=61596279849700" },
+    { label: "X", href: "" },
     { label: "LinkedIn", href: "https://www.linkedin.com/company/ubuntu-afrika/" },
   ],
   footerAboutTitle: "About Us",

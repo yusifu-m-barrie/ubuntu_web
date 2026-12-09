@@ -36,14 +36,23 @@ export function SiteFooter({ settings }: { settings: SiteSettings }) {
           <ul className="mt-4 flex flex-wrap gap-3">
             {settings.socials.map((social) => (
               <li key={social.label}>
-                <a
-                  href={social.href}
-                  target={social.href.startsWith("http") ? "_blank" : undefined}
-                  rel={social.href.startsWith("http") ? "noreferrer" : undefined}
-                  className="rounded-full border border-cream/30 px-4 py-2 text-sm transition duration-300 hover:scale-105 hover:border-orange hover:text-orange hover:shadow-[0_0_18px_rgba(238,122,18,0.35)]"
-                >
-                  {social.label}
-                </a>
+                {social.href ? (
+                  <a
+                    href={social.href}
+                    target={social.href.startsWith("http") ? "_blank" : undefined}
+                    rel={social.href.startsWith("http") ? "noreferrer" : undefined}
+                    className="rounded-full border border-cream/30 px-4 py-2 text-sm transition duration-300 hover:scale-105 hover:border-orange hover:text-orange hover:shadow-[0_0_18px_rgba(238,122,18,0.35)]"
+                  >
+                    {social.label}
+                  </a>
+                ) : (
+                  <span
+                    aria-disabled="true"
+                    className="rounded-full border border-cream/30 px-4 py-2 text-sm text-sand"
+                  >
+                    {social.label}
+                  </span>
+                )}
               </li>
             ))}
           </ul>

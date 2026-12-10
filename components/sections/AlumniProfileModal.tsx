@@ -15,7 +15,7 @@ const FIELDS: { key: keyof AlumniRecord; label: string }[] = [
   { key: "socialHelp", label: "Other Professional & Community Engagements" },
   { key: "contact", label: "Contact Information" },
   { key: "family", label: "Family Background" },
-  { key: "age", label: "Age" },
+  // { key: "age", label: "Age" },
   { key: "grade", label: "Calificación Postgrado" },
 ];
 
